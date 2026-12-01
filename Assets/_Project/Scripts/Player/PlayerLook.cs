@@ -4,14 +4,18 @@ using UnityEngine;
 public class PlayerLook : NetworkBehaviour
 {
     [Header("Camera Settings")]
-    [SerializeField] private Transform cameraPivot;      
-    [SerializeField] private Transform cameraTransform;  
+    [SerializeField] private Transform cameraPivot;
+    [SerializeField] private Transform cameraTransform;
     [SerializeField] private float sensitivity = 0.2f;
     [SerializeField] private float maxPitch = 70f;
     [SerializeField] private float minPitch = -30f;
 
+    [Header("First Person Settings")]
+    [SerializeField] private Transform firstPersonPivot; 
+    [SerializeField] private bool isFirstPerson = false;
+
     [Header("Camera Distance")]
-    [SerializeField] private float cameraDistance = 5f; 
+    [SerializeField] private float cameraDistance = 5f;
     [SerializeField] private float cameraSmoothTime = 0.05f;
     [SerializeField] private LayerMask collisionMask;
 
@@ -34,6 +38,7 @@ public class PlayerLook : NetworkBehaviour
         {
             if (cameraPivot != null) cameraPivot.gameObject.SetActive(false);
             if (cameraTransform != null) cameraTransform.gameObject.SetActive(false);
+            if (firstPersonPivot != null) firstPersonPivot.gameObject.SetActive(false);
             return;
         }
 
@@ -68,6 +73,15 @@ public class PlayerLook : NetworkBehaviour
     {
         if (!HasInputAuthority || cameraTransform == null) return;
 
+        if (isFirstPerson && firstPersonPivot != null)
+        {
+            cameraTransform.position = firstPersonPivot.position;
+
+            cameraTransform.rotation = cameraPivot.rotation;
+
+            return;
+        }
+
         Vector3 desiredPosition = cameraPivot.TransformPoint(new Vector3(0, 0, -cameraDistance));
         Vector3 direction = (desiredPosition - cameraPivot.position).normalized;
 
@@ -81,6 +95,11 @@ public class PlayerLook : NetworkBehaviour
         currentDistance = Mathf.SmoothDamp(currentDistance, targetDistance, ref distanceVelocity, cameraSmoothTime);
 
         cameraTransform.position = cameraPivot.position + direction * currentDistance;
+    }
+
+    public void SetFirstPerson(bool enabled)
+    {
+        isFirstPerson = enabled;
     }
 
     public float Yaw => yaw;

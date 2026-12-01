@@ -53,13 +53,13 @@ Material:
     m_Floats:
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _SpecularSize: 20000
-    - _SpecularSpeed: 2
+    - _SpecularSize: 180
+    - _SpecularSpeed: 1
     - _SpecularThickness: 5
-    - _WaterDepth: 0.5
+    - _WaterDepth: 1
     - _Wave_Amplitude: 0.04
-    - _Wave_Frequency: 1.2
-    - _Wave_Speed: 0.8
+    - _Wave_Frequency: 1.4
+    - _Wave_Speed: 1
     m_Colors:
     - _DeepColor: {r: 0.14509785, g: 0.4156861, b: 0.57647055, a: 1}
     - _ShallowColor: {r: 0.2784312, g: 0.57254905, b: 0.7647059, a: 1}
