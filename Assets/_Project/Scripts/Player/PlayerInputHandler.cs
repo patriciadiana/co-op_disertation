@@ -14,21 +14,23 @@ public class PlayerInputHandler : NetworkBehaviour
     {
         controls = new PlayerControls();
 
-        // Movement
         controls.Player.Move.performed += ctx => Move = ctx.ReadValue<Vector2>();
         controls.Player.Move.canceled += ctx => Move = Vector2.zero;
 
-        // Look
         controls.Player.Look.performed += ctx => Look = ctx.ReadValue<Vector2>();
         controls.Player.Look.canceled += ctx => Look = Vector2.zero;
 
-        // Actions
         controls.Player.Jump.performed += ctx => JumpPressed = true;
         controls.Player.Interact.performed += ctx => InteractPressed = true;
     }
 
     public override void Spawned()
     {
+        if (Object.HasStateAuthority)
+        {
+            DontDestroyOnLoad(gameObject);
+        }
+
         if (HasInputAuthority)
             controls.Player.Enable();
     }
@@ -38,7 +40,6 @@ public class PlayerInputHandler : NetworkBehaviour
         controls.Player.Disable();
     }
 
-    //private void OnEnable() => controls.Player.Enable();
     private void OnDisable() => controls.Player.Disable();
 
     public void ConsumeJump() => JumpPressed = false;
