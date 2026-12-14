@@ -663,8 +663,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MazeGenerator
   _mazeCellPrefab: {fileID: 6919588640793382922, guid: 4ba0856247d3cfd439a8d4e2a3604a8d, type: 3}
-  _mazeWidth: 15
-  _mazeDepth: 15
+  _mazeWidth: 10
+  _mazeDepth: 10
   _cellSpacing: 2
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
