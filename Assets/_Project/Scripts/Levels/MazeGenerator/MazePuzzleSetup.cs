@@ -1,4 +1,3 @@
-using Fusion;
 using UnityEngine;
 using System.Threading.Tasks;
 
@@ -18,10 +17,10 @@ public class MazePuzzleSetup : MonoBehaviour
 
         for (int frame = 0; frame < MaxWaitFrames; frame++)
         {
-            var player = FindLocalPlayer();
+            var player = LocalPlayer.Find();
             if (player != null && mazeGen.IsGenerated)
             {
-                MoveToEntrance(player, mazeGen.EntrancePosition);
+                LocalPlayer.Teleport(player, mazeGen.EntrancePosition, Quaternion.identity);
                 return;
             }
 
@@ -30,30 +29,5 @@ public class MazePuzzleSetup : MonoBehaviour
         }
 
         Debug.LogError("[MazePuzzleSetup] Timed out waiting for the local player.");
-    }
-
-    // Players are kept across scene loads, so the local one is found by its authority rather than by the runner's player table.
-    private static NetworkObject FindLocalPlayer()
-    {
-        foreach (var player in FindObjectsByType<PlayerMovement>())
-        {
-            if (player.Object != null && player.Object.IsValid && player.Object.HasInputAuthority)
-                return player.Object;
-        }
-        return null;
-    }
-
-    private static void MoveToEntrance(NetworkObject player, Vector3 entrance)
-    {
-        var characterController = player.GetComponent<CharacterController>();
-        if (characterController != null) characterController.enabled = false;
-
-        var networkController = player.GetComponent<NetworkCharacterController>();
-        if (networkController != null)
-            networkController.Teleport(entrance, Quaternion.identity);
-        else
-            player.transform.SetPositionAndRotation(entrance, Quaternion.identity);
-
-        if (characterController != null) characterController.enabled = true;
     }
 }
