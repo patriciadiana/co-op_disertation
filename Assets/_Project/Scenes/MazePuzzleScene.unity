@@ -587,7 +587,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3f6b7d1248e2121488afa4306248cea5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ParkourSceneSetup
+  m_EditorClassIdentifier: Assembly-CSharp::MazePuzzleSetup
 --- !u!4 &1429953706
 Transform:
   m_ObjectHideFlags: 0

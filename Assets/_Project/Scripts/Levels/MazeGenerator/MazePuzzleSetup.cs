@@ -3,31 +3,44 @@ using UnityEngine;
 using System.Threading.Tasks;
 
 // Runs on every peer: each peer places its own player at the maze entrance.
-public class MazePuzzleScene : MonoBehaviour
+public class MazePuzzleSetup : MonoBehaviour
 {
-    private const int MaxWaitFrames = 300;
+    private const int MaxWaitFrames = 600;
 
     private async void Start()
     {
-        var runner = PersistentBootstrap.ActiveRunner;
-        if (runner == null || !runner.IsRunning) return;
-
         var mazeGen = FindAnyObjectByType<MazeGenerator>();
-        if (mazeGen == null) return;
-
-        NetworkObject player = null;
-        for (int frame = 0; frame < MaxWaitFrames; frame++)
+        if (mazeGen == null)
         {
-            if (!mazeGen.IsGenerated || !runner.TryGetPlayerObject(runner.LocalPlayer, out player) || player == null)
-            {
-                await Task.Yield();
-                if (this == null) return;
-                continue;
-            }
-
-            MoveToEntrance(player, mazeGen.EntrancePosition);
+            Debug.LogError("[MazePuzzleSetup] No MazeGenerator in the scene.");
             return;
         }
+
+        for (int frame = 0; frame < MaxWaitFrames; frame++)
+        {
+            var player = FindLocalPlayer();
+            if (player != null && mazeGen.IsGenerated)
+            {
+                MoveToEntrance(player, mazeGen.EntrancePosition);
+                return;
+            }
+
+            await Task.Yield();
+            if (this == null) return;
+        }
+
+        Debug.LogError("[MazePuzzleSetup] Timed out waiting for the local player.");
+    }
+
+    // Players are kept across scene loads, so the local one is found by its authority rather than by the runner's player table.
+    private static NetworkObject FindLocalPlayer()
+    {
+        foreach (var player in FindObjectsByType<PlayerMovement>())
+        {
+            if (player.Object != null && player.Object.IsValid && player.Object.HasInputAuthority)
+                return player.Object;
+        }
+        return null;
     }
 
     private static void MoveToEntrance(NetworkObject player, Vector3 entrance)
