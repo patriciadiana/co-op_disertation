@@ -587,7 +587,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3f6b7d1248e2121488afa4306248cea5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ParkourSceneSetup
+  m_EditorClassIdentifier: Assembly-CSharp::MazePuzzleSetup
 --- !u!4 &1429953706
 Transform:
   m_ObjectHideFlags: 0
@@ -663,8 +663,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MazeGenerator
   _mazeCellPrefab: {fileID: 6919588640793382922, guid: 4ba0856247d3cfd439a8d4e2a3604a8d, type: 3}
-  _mazeWidth: 15
-  _mazeDepth: 15
+  _mazeWidth: 10
+  _mazeDepth: 10
   _cellSpacing: 2
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

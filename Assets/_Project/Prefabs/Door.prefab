@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 2608079342091852189}
   - component: {fileID: 4062413158464275092}
   - component: {fileID: 6809814543124310081}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -126,6 +126,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 044f92a6a566733428e7ae0aab31d5ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExitDoor
+  returnToMainDelay: 3
 --- !u!114 &6809814543124310081
 MonoBehaviour:
   m_ObjectHideFlags: 0

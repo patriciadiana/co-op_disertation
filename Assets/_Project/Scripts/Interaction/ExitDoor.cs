@@ -1,54 +1,91 @@
+using System.Collections;
 using Fusion;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
-public class ExitDoor : NetworkBehaviour, IInteractable
+public class ExitDoor : PlacedNetworkBehaviour, IInteractable
 {
+    private const int KeysRequired = 2;
+
+    [SerializeField] private float returnToMainDelay = 3f;
+
     [Networked] private int KeysInserted { get; set; }
-    [Networked] private bool IsOpen { get; set; }
+    [Networked, OnChangedRender(nameof(ApplyOpenState))] private bool IsOpen { get; set; }
+
+    public override void Spawned()
+    {
+        base.Spawned();
+        ApplyOpenState();
+    }
 
     public string GetPrompt()
     {
-        if (IsOpen) return "Door is Open";
-        if (KeysInserted >= 2) return "Door is Unlocking...";
+        if (IsOpen) return null;
 
-        return $"Press E to insert Key ({KeysInserted}/2)";
+        return $"insert key ({KeysInserted}/{KeysRequired})";
     }
 
     public void Interact(GameObject interactor)
     {
         if (IsOpen) return;
 
-        // Send a request to the Host to insert a key
-        NetworkObject playerNetObj = interactor.GetComponent<NetworkObject>();
-        if (playerNetObj != null)
+        var inventory = interactor.GetComponentInParent<PlayerInventory>();
+        if (inventory == null) return;
+
+        if (!inventory.TryConsumeKey())
         {
-            RPC_RequestInsertKey(playerNetObj);
+            GameHud.Toast("You need a key");
+            return;
         }
+
+        RPC_InsertKey();
     }
 
+    // Runs on the door's state authority, which keeps the count when both players insert keys.
     [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
-    private void RPC_RequestInsertKey(NetworkObject playerObj)
+    private void RPC_InsertKey()
     {
-        if (KeysInserted >= 2) return; // Door is already fully unlocked
+        KeysInserted++;
 
-        PlayerInventory inventory = playerObj.GetComponent<PlayerInventory>();
-
-        if (inventory != null && inventory.UseKey())
+        if (KeysInserted >= KeysRequired)
         {
-            KeysInserted++;
-            Debug.Log($"Key inserted! {KeysInserted}/2");
-
-            if (KeysInserted >= 2)
-            {
-                IsOpen = true;
-                RPC_OpenDoor();
-            }
+            IsOpen = true;
+            RPC_DoorUnlocked();
+        }
+        else
+        {
+            RPC_KeyInserted(KeysInserted);
         }
     }
 
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
-    private void RPC_OpenDoor()
+    private void RPC_KeyInserted(int count)
     {
-        Debug.Log("The exit door is now open!");
+        GameHud.Toast($"Key inserted ({count}/{KeysRequired})");
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void RPC_DoorUnlocked()
+    {
+        GameHud.Toast("The door is unlocked! Returning to the main area...", returnToMainDelay);
+        StartCoroutine(ReturnToMainScene());
+    }
+
+    private IEnumerator ReturnToMainScene()
+    {
+        yield return new WaitForSeconds(returnToMainDelay);
+
+        if (Runner != null && Runner.IsSceneAuthority)
+            Runner.LoadScene(SceneNames.Main, LoadSceneMode.Single);
+    }
+
+    // The object stays active (Fusion needs it); the door just stops being visible or solid.
+    private void ApplyOpenState()
+    {
+        foreach (var renderer in GetComponentsInChildren<Renderer>())
+            renderer.enabled = !IsOpen;
+
+        foreach (var collider in GetComponentsInChildren<Collider>())
+            collider.enabled = !IsOpen;
     }
 }

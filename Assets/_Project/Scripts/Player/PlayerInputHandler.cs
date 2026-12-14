@@ -26,11 +26,6 @@ public class PlayerInputHandler : NetworkBehaviour
 
     public override void Spawned()
     {
-        if (Object.HasStateAuthority)
-        {
-            DontDestroyOnLoad(gameObject);
-        }
-
         if (HasInputAuthority)
             controls.Player.Enable();
     }

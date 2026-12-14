@@ -175,39 +175,33 @@ public class BoatController : NetworkBehaviour
     {
         if (HasStateAuthority && collision.gameObject.CompareTag("Obstacle"))
         {
-            Rpc_ResetPuzzle();
+            ResetPuzzle();
         }
     }
 
-    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
-    private void Rpc_ResetPuzzle()
+    // Only the state authority moves the boat; NetworkTransform replicates the result.
+    private void ResetPuzzle()
     {
-        if (HasStateAuthority && _body != null)
-        {
-            _body.position = _startPosition;
-            _body.rotation = _startRotation;
-            _body.linearVelocity = Vector3.zero;
-            _body.angularVelocity = Vector3.zero;
+        if (_body == null) return;
 
-            NetworkedSteering = 0;
-            NetworkedThrottle = 0;
-            RudderRotation = 0;
+        _body.position = _startPosition;
+        _body.rotation = _startRotation;
+        _body.linearVelocity = Vector3.zero;
+        _body.angularVelocity = Vector3.zero;
 
-            Debug.Log("Boat Hit Obstacle! Resetting...");
-        }
+        NetworkedSteering = 0;
+        NetworkedThrottle = 0;
+        RudderRotation = 0;
+
+        Debug.Log("Boat Hit Obstacle! Resetting...");
     }
 
+    // The trigger fires on every peer's copy of the boat, but only the scene authority loads the scene.
     public void CompletePuzzle()
-    {
-        Rpc_RequestExitPuzzle();
-    }
-
-    [Rpc(RpcSources.All, RpcTargets.All)]
-    private void Rpc_RequestExitPuzzle()
     {
         if (_exiting || !Runner.IsSceneAuthority) return;
 
         _exiting = true;
-        Runner.LoadScene("MainScene", LoadSceneMode.Single);
+        Runner.LoadScene(SceneNames.Main, LoadSceneMode.Single);
     }
 }

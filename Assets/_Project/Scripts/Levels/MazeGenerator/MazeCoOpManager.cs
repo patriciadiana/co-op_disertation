@@ -14,11 +14,13 @@ public class MazeCoOpManager : MonoBehaviour
     private void Start()
     {
         _mazeGen = FindAnyObjectByType<MazeGenerator>();
+        if (_mazeGen == null) return;
 
-        if (_mazeGen != null)
-        {
+        // The generator may already have finished if its Start ran first.
+        if (_mazeGen.IsGenerated)
+            SetupCoOpPuzzle();
+        else
             _mazeGen.OnMazeGenerated += SetupCoOpPuzzle;
-        }
     }
 
     private void OnDestroy()
@@ -91,9 +93,10 @@ public class MazeCoOpManager : MonoBehaviour
     {
         if (prefab == null) return;
 
-        if (prefab.GetComponent<NetworkObject>() != null && runner != null)
+        var networkPrefab = prefab.GetComponent<NetworkObject>();
+        if (networkPrefab != null && runner != null)
         {
-            runner.Spawn(prefab, position, rotation);
+            PlacedNetworkBehaviour.SpawnAt(runner, networkPrefab, position, rotation);
         }
         else
         {

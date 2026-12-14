@@ -13,11 +13,16 @@ public class MazeGenerator : MonoBehaviour
     public event System.Action OnMazeGenerated;
 
     private MazeCell[,] _mazeGrid;
+    private System.Random _random;
+
+    public bool IsGenerated { get; private set; }
     public Vector3 EntrancePosition { get; private set; }
     public MazeCell ExitCell { get; private set; }
 
     private void Start()
     {
+        // Every peer builds the maze locally, so all of them must use the same seed to get the same layout.
+        _random = new System.Random(SceneTransitions.Seed);
         _mazeGrid = new MazeCell[_mazeWidth, _mazeDepth];
 
         for (int x = 0; x < _mazeWidth; x++)
@@ -31,18 +36,19 @@ public class MazeGenerator : MonoBehaviour
         GenerateMaze(null, _mazeGrid[0,0]);
         CreateEntranceAndExit();
 
+        IsGenerated = true;
         OnMazeGenerated?.Invoke();
     }
 
     private void CreateEntranceAndExit()
     {
-        int entranceX = Random.Range(1, _mazeWidth - 1);
+        int entranceX = _random.Next(1, _mazeWidth - 1);
         MazeCell entranceCell = _mazeGrid[entranceX, 0];
         entranceCell.ClearBackWall();
 
         EntrancePosition = new Vector3(entranceX * _cellSpacing, 0.1f, -1f * _cellSpacing);
 
-        int exitX = Random.Range(1, _mazeWidth - 1);
+        int exitX = _random.Next(1, _mazeWidth - 1);
         ExitCell = _mazeGrid[exitX, _mazeDepth - 1];
         ExitCell.ClearFrontWall();
     }
@@ -68,7 +74,7 @@ public class MazeGenerator : MonoBehaviour
     {
         var unvisitedCells = GetUnvisitedCells(currentCell);
 
-        return unvisitedCells.OrderBy(_ => Random.Range(1, 10)).FirstOrDefault();
+        return unvisitedCells.OrderBy(_ => _random.Next()).FirstOrDefault();
     }
 
     private IEnumerable<MazeCell> GetUnvisitedCells(MazeCell currentCell)
