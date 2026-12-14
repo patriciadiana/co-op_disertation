@@ -1,7 +1,7 @@
 using Fusion;
 using UnityEngine;
 
-public class ExitDoor : NetworkBehaviour, IInteractable
+public class ExitDoor : PlacedNetworkBehaviour, IInteractable
 {
     [Networked] private int KeysInserted { get; set; }
     [Networked] private bool IsOpen { get; set; }

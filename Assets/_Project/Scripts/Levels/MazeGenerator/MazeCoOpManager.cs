@@ -93,9 +93,10 @@ public class MazeCoOpManager : MonoBehaviour
     {
         if (prefab == null) return;
 
-        if (prefab.GetComponent<NetworkObject>() != null && runner != null)
+        var networkPrefab = prefab.GetComponent<NetworkObject>();
+        if (networkPrefab != null && runner != null)
         {
-            runner.Spawn(prefab, position, rotation);
+            PlacedNetworkBehaviour.SpawnAt(runner, networkPrefab, position, rotation);
         }
         else
         {

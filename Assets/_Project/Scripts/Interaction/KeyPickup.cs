@@ -1,7 +1,7 @@
 using Fusion;
 using UnityEngine;
 
-public class KeyPickup : NetworkBehaviour, IInteractable
+public class KeyPickup : PlacedNetworkBehaviour, IInteractable
 {
     private bool _claimed;
     public string GetPrompt()
