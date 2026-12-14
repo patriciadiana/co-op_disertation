@@ -1,5 +1,4 @@
 using Fusion;
-using Photon.Realtime;
 using UnityEngine;
 
 public class PlayerSpawner : MonoBehaviour

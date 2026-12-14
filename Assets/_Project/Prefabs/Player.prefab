@@ -276,6 +276,7 @@ GameObject:
   - component: {fileID: 2297510827170659351}
   - component: {fileID: -8116295513186278676}
   - component: {fileID: 2008420478331550134}
+  - component: {fileID: 4172036815907334521}
   m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
@@ -398,6 +399,7 @@ MonoBehaviour:
   - {fileID: 7929182014464282567}
   - {fileID: 5468417308491054870}
   - {fileID: 2008420478331550134}
+  - {fileID: 4172036815907334521}
   ForceRemoteRenderTimeframe: 0
 --- !u!114 &2297510827170659351
 MonoBehaviour:
@@ -449,6 +451,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
   _HasKey:
     RawValue: 0
+--- !u!114 &4172036815907334521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6445113799579011892}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d2f8a7c1b3e4f60a9c4d7e18b2a3c95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSceneTransition
 --- !u!1 &7569835145365222721
 GameObject:
   m_ObjectHideFlags: 0

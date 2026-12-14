@@ -18,31 +18,22 @@ public class ExitDoor : NetworkBehaviour, IInteractable
     {
         if (IsOpen) return;
 
-        // Send a request to the Host to insert a key
-        NetworkObject playerNetObj = interactor.GetComponent<NetworkObject>();
-        if (playerNetObj != null)
-        {
-            RPC_RequestInsertKey(playerNetObj);
-        }
+        var inventory = interactor.GetComponentInParent<PlayerInventory>();
+        if (inventory == null || !inventory.TryConsumeKey()) return;
+
+        RPC_InsertKey();
     }
 
     [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
-    private void RPC_RequestInsertKey(NetworkObject playerObj)
+    private void RPC_InsertKey()
     {
-        if (KeysInserted >= 2) return; // Door is already fully unlocked
+        KeysInserted++;
+        Debug.Log($"Key inserted! {KeysInserted}/2");
 
-        PlayerInventory inventory = playerObj.GetComponent<PlayerInventory>();
-
-        if (inventory != null && inventory.UseKey())
+        if (KeysInserted >= 2)
         {
-            KeysInserted++;
-            Debug.Log($"Key inserted! {KeysInserted}/2");
-
-            if (KeysInserted >= 2)
-            {
-                IsOpen = true;
-                RPC_OpenDoor();
-            }
+            IsOpen = true;
+            RPC_OpenDoor();
         }
     }
 

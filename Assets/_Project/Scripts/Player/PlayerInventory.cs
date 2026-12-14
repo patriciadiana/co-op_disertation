@@ -3,25 +3,21 @@ using UnityEngine;
 
 public class PlayerInventory : NetworkBehaviour
 {
-    [Networked] public NetworkBool HasKey { get; set; }
+    [Networked] public NetworkBool HasKey { get; private set; }
 
-    public void PickUpKey()
+    // In Shared mode only the owning peer may change its own state; other peers go through this RPC.
+    [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+    public void RPC_GiveKey()
     {
-        if (Object.HasStateAuthority)
-        {
-            HasKey = true;
-            Debug.Log("Picked up a key!");
-        }
+        HasKey = true;
     }
 
-    public bool UseKey()
+    // Called by the owning player, so the key is spent locally before the door is told about it.
+    public bool TryConsumeKey()
     {
-        if (Object.HasStateAuthority && HasKey)
-        {
-            HasKey = false;
-            Debug.Log("Consumed a key!");
-            return true;
-        }
-        return false;
+        if (!HasStateAuthority || !HasKey) return false;
+
+        HasKey = false;
+        return true;
     }
 }

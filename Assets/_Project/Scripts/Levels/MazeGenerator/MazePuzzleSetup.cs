@@ -2,85 +2,48 @@ using Fusion;
 using UnityEngine;
 using System.Threading.Tasks;
 
+// Runs on every peer: each peer places its own player at the maze entrance.
 public class MazePuzzleScene : MonoBehaviour
 {
+    private const int MaxWaitFrames = 300;
+
     private async void Start()
     {
         var runner = PersistentBootstrap.ActiveRunner;
         if (runner == null || !runner.IsRunning) return;
-        if (!runner.IsSceneAuthority) return;
 
-        MazeGenerator mazeGen = FindAnyObjectByType<MazeGenerator>();
+        var mazeGen = FindAnyObjectByType<MazeGenerator>();
+        if (mazeGen == null) return;
 
-        while (mazeGen == null || mazeGen.EntrancePosition == Vector3.zero)
+        NetworkObject player = null;
+        for (int frame = 0; frame < MaxWaitFrames; frame++)
         {
-            await Task.Yield();
-            if (mazeGen == null)
-            {
-                mazeGen = FindAnyObjectByType<MazeGenerator>();
-            }
-        }
-
-        Vector3 targetSpawnPos = mazeGen.EntrancePosition;
-        Quaternion targetSpawnRot = Quaternion.identity;
-
-        NetworkObject playerObj = null;
-        int attempts = 0;
-
-        while (playerObj == null && attempts < 100)
-        {
-            var allNetworkObjects = FindObjectsByType<NetworkObject>();
-            foreach (var netObj in allNetworkObjects)
-            {
-                if (netObj.HasInputAuthority)
-                {
-                    playerObj = netObj;
-                    break;
-                }
-            }
-
-            if (playerObj == null)
+            if (!mazeGen.IsGenerated || !runner.TryGetPlayerObject(runner.LocalPlayer, out player) || player == null)
             {
                 await Task.Yield();
-                attempts++;
+                if (this == null) return;
+                continue;
             }
+
+            MoveToEntrance(player, mazeGen.EntrancePosition);
+            return;
         }
+    }
 
-        if (playerObj == null) return;
+    private static void MoveToEntrance(NetworkObject player, Vector3 entrance)
+    {
+        var characterController = player.GetComponent<CharacterController>();
+        if (characterController != null) characterController.enabled = false;
 
-        var rb = playerObj.GetComponent<Rigidbody>();
-        if (rb != null)
-        {
-            rb.linearVelocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
-        }
-
-        var cc = playerObj.GetComponent<CharacterController>();
-        if (cc != null) cc.enabled = false;
-
-        var ncc = playerObj.GetComponent<NetworkCharacterController>();
-        var netTransform = playerObj.GetComponent<NetworkTransform>();
-
-        if (ncc != null)
-        {
-            ncc.Teleport(targetSpawnPos, targetSpawnRot);
-        }
-        else if (netTransform != null)
-        {
-            netTransform.Teleport(targetSpawnPos, targetSpawnRot);
-        }
+        var networkController = player.GetComponent<NetworkCharacterController>();
+        if (networkController != null)
+            networkController.Teleport(entrance, Quaternion.identity);
         else
-        {
-            playerObj.transform.position = targetSpawnPos;
-            playerObj.transform.rotation = targetSpawnRot;
-        }
+            player.transform.SetPositionAndRotation(entrance, Quaternion.identity);
 
-        if (cc != null) cc.enabled = true;
+        if (characterController != null) characterController.enabled = true;
 
-        var playerLook = playerObj.GetComponent<PlayerLook>();
-        if (playerLook != null)
-        {
-            playerLook.SetFirstPerson(true);
-        }
+        var look = player.GetComponent<PlayerLook>();
+        if (look != null) look.SetFirstPerson(true);
     }
 }

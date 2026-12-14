@@ -14,11 +14,13 @@ public class MazeCoOpManager : MonoBehaviour
     private void Start()
     {
         _mazeGen = FindAnyObjectByType<MazeGenerator>();
+        if (_mazeGen == null) return;
 
-        if (_mazeGen != null)
-        {
+        // The generator may already have finished if its Start ran first.
+        if (_mazeGen.IsGenerated)
+            SetupCoOpPuzzle();
+        else
             _mazeGen.OnMazeGenerated += SetupCoOpPuzzle;
-        }
     }
 
     private void OnDestroy()
