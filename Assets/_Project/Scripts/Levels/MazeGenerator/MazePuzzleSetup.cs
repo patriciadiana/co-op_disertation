@@ -55,8 +55,5 @@ public class MazePuzzleSetup : MonoBehaviour
             player.transform.SetPositionAndRotation(entrance, Quaternion.identity);
 
         if (characterController != null) characterController.enabled = true;
-
-        var look = player.GetComponent<PlayerLook>();
-        if (look != null) look.SetFirstPerson(true);
     }
 }

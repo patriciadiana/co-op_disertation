@@ -37,9 +37,15 @@ public class PlayerSceneTransition : NetworkBehaviour
     // The boat is driven directly, so players have no avatar there. The spawner recreates them in the main scene.
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (scene.name != SceneNames.Boat || !HasStateAuthority) return;
+        if (scene.name == SceneNames.Boat && HasStateAuthority)
+        {
+            Runner.SetPlayerObject(Object.StateAuthority, null);
+            Runner.Despawn(Object);
+            return;
+        }
 
-        Runner.SetPlayerObject(Object.StateAuthority, null);
-        Runner.Despawn(Object);
+        // Switching here, as soon as the scene is loaded, avoids a visible third-person frame.
+        if (HasInputAuthority && TryGetComponent<PlayerLook>(out var look))
+            look.SetFirstPerson(scene.name == SceneNames.Maze);
     }
 }
