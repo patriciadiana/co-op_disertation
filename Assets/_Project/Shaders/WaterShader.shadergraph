@@ -97,9 +97,6 @@
             "m_Id": "1e08ca1a968b494ab0fc3f86d04965ea"
         },
         {
-            "m_Id": "7c5ae9251b124d9ab0986736cb5e3094"
-        },
-        {
             "m_Id": "5ce13899e5e141d8af274c2d6dd3d506"
         },
         {
@@ -291,20 +288,6 @@
                     "m_Id": "5540ce2ff09a43ef80d9d7c050e14cf2"
                 },
                 "m_SlotId": 0
-            }
-        },
-        {
-            "m_OutputSlot": {
-                "m_Node": {
-                    "m_Id": "1e08ca1a968b494ab0fc3f86d04965ea"
-                },
-                "m_SlotId": 0
-            },
-            "m_InputSlot": {
-                "m_Node": {
-                    "m_Id": "7c5ae9251b124d9ab0986736cb5e3094"
-                },
-                "m_SlotId": 1
             }
         },
         {
@@ -611,20 +594,6 @@
             "m_InputSlot": {
                 "m_Node": {
                     "m_Id": "068384ede4b64f1bb5e094eb90861cc6"
-                },
-                "m_SlotId": 0
-            }
-        },
-        {
-            "m_OutputSlot": {
-                "m_Node": {
-                    "m_Id": "edbd23abafe6436f9fbc367ff0ab3279"
-                },
-                "m_SlotId": 2
-            },
-            "m_InputSlot": {
-                "m_Node": {
-                    "m_Id": "7c5ae9251b124d9ab0986736cb5e3094"
                 },
                 "m_SlotId": 0
             }
@@ -968,20 +937,6 @@
         {
             "m_OutputSlot": {
                 "m_Node": {
-                    "m_Id": "7c5ae9251b124d9ab0986736cb5e3094"
-                },
-                "m_SlotId": 2
-            },
-            "m_InputSlot": {
-                "m_Node": {
-                    "m_Id": "a8e8f0abd8354955b6e51b60b6178e69"
-                },
-                "m_SlotId": 0
-            }
-        },
-        {
-            "m_OutputSlot": {
-                "m_Node": {
                     "m_Id": "dfdfd8319f1147a4947ac6fe679e3c80"
                 },
                 "m_SlotId": 0
@@ -1061,6 +1016,34 @@
                     "m_Id": "84357e9324ac4bc59687a3e946d556ec"
                 },
                 "m_SlotId": 13
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "edbd23abafe6436f9fbc367ff0ab3279"
+                },
+                "m_SlotId": 2
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "a8e8f0abd8354955b6e51b60b6178e69"
+                },
+                "m_SlotId": 0
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "1e08ca1a968b494ab0fc3f86d04965ea"
+                },
+                "m_SlotId": 0
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "a8e8f0abd8354955b6e51b60b6178e69"
+                },
+                "m_SlotId": 8
             }
         }
     ],
@@ -3792,56 +3775,6 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.DynamicValueMaterialSlot",
-    "m_ObjectId": "66453d560c6c4e378d5eebc3ebdfe814",
-    "m_Id": 2,
-    "m_DisplayName": "Out",
-    "m_SlotType": 1,
-    "m_Hidden": false,
-    "m_HideConnector": false,
-    "m_ShaderOutputName": "Out",
-    "m_StageCapability": 3,
-    "m_CustomBinding": "",
-    "m_Value": {
-        "e00": 0.0,
-        "e01": 0.0,
-        "e02": 0.0,
-        "e03": 0.0,
-        "e10": 0.0,
-        "e11": 0.0,
-        "e12": 0.0,
-        "e13": 0.0,
-        "e20": 0.0,
-        "e21": 0.0,
-        "e22": 0.0,
-        "e23": 0.0,
-        "e30": 0.0,
-        "e31": 0.0,
-        "e32": 0.0,
-        "e33": 0.0
-    },
-    "m_DefaultValue": {
-        "e00": 1.0,
-        "e01": 0.0,
-        "e02": 0.0,
-        "e03": 0.0,
-        "e10": 0.0,
-        "e11": 1.0,
-        "e12": 0.0,
-        "e13": 0.0,
-        "e20": 0.0,
-        "e21": 0.0,
-        "e22": 1.0,
-        "e23": 0.0,
-        "e30": 0.0,
-        "e31": 0.0,
-        "e32": 0.0,
-        "e33": 1.0
-    }
-}
-
-{
-    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
     "m_ObjectId": "68ef3679479f4869831df3365e1d266c",
     "m_Id": 3,
@@ -4271,56 +4204,6 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.DynamicValueMaterialSlot",
-    "m_ObjectId": "7b3599a65281435e86efaae1bd93aa19",
-    "m_Id": 1,
-    "m_DisplayName": "B",
-    "m_SlotType": 0,
-    "m_Hidden": false,
-    "m_HideConnector": false,
-    "m_ShaderOutputName": "B",
-    "m_StageCapability": 3,
-    "m_CustomBinding": "",
-    "m_Value": {
-        "e00": 2.0,
-        "e01": 2.0,
-        "e02": 2.0,
-        "e03": 2.0,
-        "e10": 2.0,
-        "e11": 2.0,
-        "e12": 2.0,
-        "e13": 2.0,
-        "e20": 2.0,
-        "e21": 2.0,
-        "e22": 2.0,
-        "e23": 2.0,
-        "e30": 2.0,
-        "e31": 2.0,
-        "e32": 2.0,
-        "e33": 2.0
-    },
-    "m_DefaultValue": {
-        "e00": 1.0,
-        "e01": 0.0,
-        "e02": 0.0,
-        "e03": 0.0,
-        "e10": 0.0,
-        "e11": 1.0,
-        "e12": 0.0,
-        "e13": 0.0,
-        "e20": 0.0,
-        "e21": 0.0,
-        "e22": 1.0,
-        "e23": 0.0,
-        "e30": 0.0,
-        "e31": 0.0,
-        "e32": 0.0,
-        "e33": 1.0
-    }
-}
-
-{
-    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
     "m_ObjectId": "7c3ecfb9def24e41902943c9911a4327",
     "m_Id": 0,
@@ -4335,49 +4218,6 @@
     "m_DefaultValue": 0.0,
     "m_Labels": [],
     "m_LiteralMode": false
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.MultiplyNode",
-    "m_ObjectId": "7c5ae9251b124d9ab0986736cb5e3094",
-    "m_Group": {
-        "m_Id": ""
-    },
-    "m_Name": "Multiply",
-    "m_DrawState": {
-        "m_Expanded": true,
-        "m_Position": {
-            "serializedVersion": "2",
-            "x": 261.99993896484375,
-            "y": 39.999969482421875,
-            "width": 208.0,
-            "height": 301.9999694824219
-        }
-    },
-    "m_Slots": [
-        {
-            "m_Id": "d6271117ccd84eac92684b30672291cf"
-        },
-        {
-            "m_Id": "7b3599a65281435e86efaae1bd93aa19"
-        },
-        {
-            "m_Id": "66453d560c6c4e378d5eebc3ebdfe814"
-        }
-    ],
-    "synonyms": [
-        "multiplication",
-        "times",
-        "x"
-    ],
-    "m_Precision": 0,
-    "m_PreviewExpanded": true,
-    "m_DismissedVersion": 0,
-    "m_PreviewMode": 0,
-    "m_CustomColors": {
-        "m_SerializableColors": []
-    }
 }
 
 {
@@ -4817,8 +4657,8 @@
     "m_FloatType": 0,
     "m_LiteralFloatMode": false,
     "m_RangeValues": {
-        "x": 0.0,
-        "y": 1.0
+        "x": 0.05,
+        "y": 20.0
     },
     "m_SliderType": 0,
     "m_SliderPower": 3.0,
@@ -4900,6 +4740,24 @@
     "m_CustomColors": {
         "m_SerializableColors": []
     }
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "9164f38eb4ae4aaf923eae52c6f34196",
+    "m_Id": 8,
+    "m_DisplayName": "WaterDepth",
+    "m_SlotType": 0,
+    "m_Hidden": false,
+    "m_HideConnector": false,
+    "m_ShaderOutputName": "WaterDepth",
+    "m_StageCapability": 3,
+    "m_CustomBinding": "",
+    "m_Value": 1.0,
+    "m_DefaultValue": 1.0,
+    "m_Labels": [],
+    "m_LiteralMode": false
 }
 
 {
@@ -5417,6 +5275,9 @@
         },
         {
             "m_Id": "0c142ee5108c4799a2d66e1fb2cf0606"
+        },
+        {
+            "m_Id": "9164f38eb4ae4aaf923eae52c6f34196"
         }
     ],
     "synonyms": [
@@ -5434,7 +5295,7 @@
     "m_FunctionName": "WaterDepthCurve",
     "m_FunctionSource": "",
     "m_FunctionSourceUsePragmas": true,
-    "m_FunctionBody": "Out = 1.0 - exp(-3.0 * max(In, 0.0));\nShore = 0.0;\nFoamShore = 0.0;\n#ifndef SHADERGRAPH_PREVIEW\n// Screen-space shoreline search: probe rings of points around this water pixel (on the water plane)\n// and check whether the scene under them is shallow / above the water. The shore gradient and foam\n// therefore grow outwards by world distance, independent of how steep the island slopes are.\n[unroll] for (int ring = 1; ring <= 6; ring++)\n{\n    float rr = ring / 6.0;\n    float radius = ShoreWidth * rr * rr;\n    float hits = 0.0;\n    [unroll] for (int a = 0; a < 10; a++)\n    {\n        float ang = a * 0.628319 + ring * 0.7;\n        float3 tapWS = WorldPos + float3(cos(ang), 0.0, sin(ang)) * radius;\n        float4 clip = mul(UNITY_MATRIX_VP, float4(tapWS, 1.0));\n        float2 ndc = clip.xy / clip.w;\n        float2 uv = ndc * float2(1.0, _ProjectionParams.x) * 0.5 + 0.5;\n        bool valid = clip.w > 0.0 && all(abs(ndc) < 0.999);\n        uv = clamp(uv, 0.001, 0.999);\n        float sceneEye = LinearEyeDepth(SHADERGRAPH_SAMPLE_SCENE_DEPTH(uv), _ZBufferParams);\n        bool hit = valid && sceneEye < _ProjectionParams.z * 0.98\n                   && sceneEye - clip.w < ShoreDepth\n                   && sceneEye > clip.w - ShoreWidth * 1.5;\n        hits += hit ? 0.1 : 0.0;\n    }\n    // a straight shoreline covers about half of a ring, so double the coverage\n    float cover = saturate(hits * 2.0);\n    Shore = max(Shore, cover * saturate(1.0 - radius / max(ShoreWidth, 0.0001)));\n    FoamShore = max(FoamShore, cover * saturate(1.0 - radius / max(FoamDistance, 0.0001)));\n}\n#endif\nShore = saturate(Shore);\nFoamShore = saturate(FoamShore);\nOut = min(Out, 1.0 - Shore);"
+    "m_FunctionBody": "// WaterDepth = depth (in world units) at which the water reaches DeepColor\nOut = 1.0 - exp(-3.0 * max(In, 0.0) / max(WaterDepth, 0.01));\nShore = 0.0;\nFoamShore = 0.0;\n#ifndef SHADERGRAPH_PREVIEW\n// Screen-space shoreline search: probe rings of points around this water pixel (on the water plane)\n// and check whether the scene under them is shallow / above the water. The shore gradient and foam\n// therefore grow outwards by world distance, independent of how steep the island slopes are.\n[unroll] for (int ring = 1; ring <= 6; ring++)\n{\n    float rr = ring / 6.0;\n    float radius = ShoreWidth * rr * rr;\n    float hits = 0.0;\n    [unroll] for (int a = 0; a < 10; a++)\n    {\n        float ang = a * 0.628319 + ring * 0.7;\n        float3 tapWS = WorldPos + float3(cos(ang), 0.0, sin(ang)) * radius;\n        float4 clip = mul(UNITY_MATRIX_VP, float4(tapWS, 1.0));\n        float2 ndc = clip.xy / clip.w;\n        float2 uv = ndc * float2(1.0, _ProjectionParams.x) * 0.5 + 0.5;\n        bool valid = clip.w > 0.0 && all(abs(ndc) < 0.999);\n        uv = clamp(uv, 0.001, 0.999);\n        float sceneEye = LinearEyeDepth(SHADERGRAPH_SAMPLE_SCENE_DEPTH(uv), _ZBufferParams);\n        bool hit = valid && sceneEye < _ProjectionParams.z * 0.98\n                   && sceneEye - clip.w < ShoreDepth\n                   && sceneEye > clip.w - ShoreWidth * 1.5;\n        hits += hit ? 0.1 : 0.0;\n    }\n    // a straight shoreline covers about half of a ring, so double the coverage\n    float cover = saturate(hits * 2.0);\n    Shore = max(Shore, cover * saturate(1.0 - radius / max(ShoreWidth, 0.0001)));\n    FoamShore = max(FoamShore, cover * saturate(1.0 - radius / max(FoamDistance, 0.0001)));\n}\n#endif\nShore = saturate(Shore);\nFoamShore = saturate(FoamShore);\nOut = min(Out, 1.0 - Shore);"
 }
 
 {
@@ -6261,56 +6122,6 @@
     },
     "m_Property": {
         "m_Id": "2233d2086d194d5fa4e22112f0706207"
-    }
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.DynamicValueMaterialSlot",
-    "m_ObjectId": "d6271117ccd84eac92684b30672291cf",
-    "m_Id": 0,
-    "m_DisplayName": "A",
-    "m_SlotType": 0,
-    "m_Hidden": false,
-    "m_HideConnector": false,
-    "m_ShaderOutputName": "A",
-    "m_StageCapability": 3,
-    "m_CustomBinding": "",
-    "m_Value": {
-        "e00": 0.0,
-        "e01": 0.0,
-        "e02": 0.0,
-        "e03": 0.0,
-        "e10": 0.0,
-        "e11": 0.0,
-        "e12": 0.0,
-        "e13": 0.0,
-        "e20": 0.0,
-        "e21": 0.0,
-        "e22": 0.0,
-        "e23": 0.0,
-        "e30": 0.0,
-        "e31": 0.0,
-        "e32": 0.0,
-        "e33": 0.0
-    },
-    "m_DefaultValue": {
-        "e00": 1.0,
-        "e01": 0.0,
-        "e02": 0.0,
-        "e03": 0.0,
-        "e10": 0.0,
-        "e11": 1.0,
-        "e12": 0.0,
-        "e13": 0.0,
-        "e20": 0.0,
-        "e21": 0.0,
-        "e22": 1.0,
-        "e23": 0.0,
-        "e30": 0.0,
-        "e31": 0.0,
-        "e32": 0.0,
-        "e33": 1.0
     }
 }
 
