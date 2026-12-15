@@ -50,6 +50,12 @@
         },
         {
             "m_Id": "b209ec71c208427096eac6871238b71b"
+        },
+        {
+            "m_Id": "3b4fff7a4d6c4b4d8b78fc6f0c252cda"
+        },
+        {
+            "m_Id": "ac2438b1c6d64a2e9fed74fac8c84ad2"
         }
     ],
     "m_Keywords": [],
@@ -184,9 +190,6 @@
             "m_Id": "919d28b2046a4fbf864a0052b7074525"
         },
         {
-            "m_Id": "396fa29cbb9d4535ae4e6dd446030c1f"
-        },
-        {
             "m_Id": "84357e9324ac4bc59687a3e946d556ec"
         },
         {
@@ -206,6 +209,15 @@
         },
         {
             "m_Id": "c99faf5368af4ecaa46dbebb307ab21b"
+        },
+        {
+            "m_Id": "a8e8f0abd8354955b6e51b60b6178e69"
+        },
+        {
+            "m_Id": "6b8d33d6fdfa4461b6f62765974f7ee0"
+        },
+        {
+            "m_Id": "3f4bafecfbff4116b434e456c9858f32"
         }
     ],
     "m_GroupDatas": [],
@@ -774,34 +786,6 @@
         {
             "m_OutputSlot": {
                 "m_Node": {
-                    "m_Id": "7c5ae9251b124d9ab0986736cb5e3094"
-                },
-                "m_SlotId": 2
-            },
-            "m_InputSlot": {
-                "m_Node": {
-                    "m_Id": "396fa29cbb9d4535ae4e6dd446030c1f"
-                },
-                "m_SlotId": 0
-            }
-        },
-        {
-            "m_OutputSlot": {
-                "m_Node": {
-                    "m_Id": "396fa29cbb9d4535ae4e6dd446030c1f"
-                },
-                "m_SlotId": 1
-            },
-            "m_InputSlot": {
-                "m_Node": {
-                    "m_Id": "5ce13899e5e141d8af274c2d6dd3d506"
-                },
-                "m_SlotId": 0
-            }
-        },
-        {
-            "m_OutputSlot": {
-                "m_Node": {
                     "m_Id": "1909c564c02e4f4bb9a7e6f8a7129243"
                 },
                 "m_SlotId": 2
@@ -979,6 +963,104 @@
                     "m_Id": "dff99cc354e24b3385886bd4a6bc15f0"
                 },
                 "m_SlotId": 0
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "7c5ae9251b124d9ab0986736cb5e3094"
+                },
+                "m_SlotId": 2
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "a8e8f0abd8354955b6e51b60b6178e69"
+                },
+                "m_SlotId": 0
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "dfdfd8319f1147a4947ac6fe679e3c80"
+                },
+                "m_SlotId": 0
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "a8e8f0abd8354955b6e51b60b6178e69"
+                },
+                "m_SlotId": 1
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "6b8d33d6fdfa4461b6f62765974f7ee0"
+                },
+                "m_SlotId": 0
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "a8e8f0abd8354955b6e51b60b6178e69"
+                },
+                "m_SlotId": 2
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "3f4bafecfbff4116b434e456c9858f32"
+                },
+                "m_SlotId": 0
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "a8e8f0abd8354955b6e51b60b6178e69"
+                },
+                "m_SlotId": 3
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "640b470038d14f93a74ec7b78e627729"
+                },
+                "m_SlotId": 0
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "a8e8f0abd8354955b6e51b60b6178e69"
+                },
+                "m_SlotId": 4
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "a8e8f0abd8354955b6e51b60b6178e69"
+                },
+                "m_SlotId": 5
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "5ce13899e5e141d8af274c2d6dd3d506"
+                },
+                "m_SlotId": 0
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "a8e8f0abd8354955b6e51b60b6178e69"
+                },
+                "m_SlotId": 7
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "84357e9324ac4bc59687a3e946d556ec"
+                },
+                "m_SlotId": 13
             }
         }
     ],
@@ -1307,6 +1389,24 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "0c142ee5108c4799a2d66e1fb2cf0606",
+    "m_Id": 7,
+    "m_DisplayName": "FoamShore",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_HideConnector": false,
+    "m_ShaderOutputName": "FoamShore",
+    "m_StageCapability": 3,
+    "m_CustomBinding": "",
+    "m_Value": 0.0,
+    "m_DefaultValue": 0.0,
+    "m_Labels": [],
+    "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.DynamicValueMaterialSlot",
     "m_ObjectId": "0c29949b22ce43ba81d5536dce6af7e5",
     "m_Id": 0,
@@ -1377,6 +1477,24 @@
     },
     "m_Labels": [],
     "m_Channel": 0
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "0f5a12fbd8984841a77726c8d17d1130",
+    "m_Id": 0,
+    "m_DisplayName": "ShoreWidth",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_HideConnector": false,
+    "m_ShaderOutputName": "ShoreWidth",
+    "m_StageCapability": 3,
+    "m_CustomBinding": "",
+    "m_Value": 0.0,
+    "m_DefaultValue": 0.0,
+    "m_Labels": [],
+    "m_LiteralMode": false
 }
 
 {
@@ -1600,12 +1718,12 @@
     "m_Hidden": false,
     "m_PerRendererData": false,
     "m_customAttributes": [],
-    "m_Value": 0.5,
+    "m_Value": 1.5,
     "m_FloatType": 1,
     "m_LiteralFloatMode": false,
     "m_RangeValues": {
         "x": 0.0,
-        "y": 2.0
+        "y": 5.0
     },
     "m_SliderType": 0,
     "m_SliderPower": 3.0,
@@ -1939,24 +2057,6 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
-    "m_ObjectId": "217aa717e9214f9facb08b98773aeda1",
-    "m_Id": 1,
-    "m_DisplayName": "Out",
-    "m_SlotType": 1,
-    "m_Hidden": false,
-    "m_HideConnector": false,
-    "m_ShaderOutputName": "Out",
-    "m_StageCapability": 3,
-    "m_CustomBinding": "",
-    "m_Value": 0.0,
-    "m_DefaultValue": 0.0,
-    "m_Labels": [],
-    "m_LiteralMode": false
-}
-
-{
-    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
     "m_ObjectId": "21acb7584945436d85dc342624a260a0",
     "m_Group": {
@@ -2120,6 +2220,24 @@
     "m_Hidden": false,
     "m_HideConnector": false,
     "m_ShaderOutputName": "G",
+    "m_StageCapability": 3,
+    "m_CustomBinding": "",
+    "m_Value": 0.0,
+    "m_DefaultValue": 0.0,
+    "m_Labels": [],
+    "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "29ce2eaab08c4c548cd335283e115bd4",
+    "m_Id": 0,
+    "m_DisplayName": "In",
+    "m_SlotType": 0,
+    "m_Hidden": false,
+    "m_HideConnector": false,
+    "m_ShaderOutputName": "In",
     "m_StageCapability": 3,
     "m_CustomBinding": "",
     "m_Value": 0.0,
@@ -2488,50 +2606,6 @@
 }
 
 {
-    "m_SGVersion": 1,
-    "m_Type": "UnityEditor.ShaderGraph.CustomFunctionNode",
-    "m_ObjectId": "396fa29cbb9d4535ae4e6dd446030c1f",
-    "m_Group": {
-        "m_Id": ""
-    },
-    "m_Name": "WaterDepthCurve (Custom Function)",
-    "m_DrawState": {
-        "m_Expanded": true,
-        "m_Position": {
-            "serializedVersion": "2",
-            "x": 430.0,
-            "y": 300.0,
-            "width": 300.0,
-            "height": 200.0
-        }
-    },
-    "m_Slots": [
-        {
-            "m_Id": "72a1c853b0594756ac0ebbcc81312086"
-        },
-        {
-            "m_Id": "217aa717e9214f9facb08b98773aeda1"
-        }
-    ],
-    "synonyms": [
-        "code",
-        "HLSL"
-    ],
-    "m_Precision": 0,
-    "m_PreviewExpanded": false,
-    "m_DismissedVersion": 0,
-    "m_PreviewMode": 0,
-    "m_CustomColors": {
-        "m_SerializableColors": []
-    },
-    "m_SourceType": 1,
-    "m_FunctionName": "WaterDepthCurve",
-    "m_FunctionSource": "",
-    "m_FunctionSourceUsePragmas": true,
-    "m_FunctionBody": "Out = 1.0 - exp(-3.0 * max(In, 0.0));"
-}
-
-{
     "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
     "m_ObjectId": "39c1ab12383f4923841ddcf408c5a08d",
@@ -2628,6 +2702,69 @@
     "m_CustomColors": {
         "m_SerializableColors": []
     }
+}
+
+{
+    "m_SGVersion": 1,
+    "m_Type": "UnityEditor.ShaderGraph.Internal.Vector1ShaderProperty",
+    "m_ObjectId": "3b4fff7a4d6c4b4d8b78fc6f0c252cda",
+    "m_Guid": {
+        "m_GuidSerialized": "300a16bb-4026-437a-9f38-20fe3e88135c"
+    },
+    "promotedFromAssetID": "",
+    "promotedFromCategoryName": "",
+    "promotedOrdering": -1,
+    "m_Name": "ShoreWidth",
+    "m_DefaultRefNameVersion": 1,
+    "m_RefNameGeneratedByDisplayName": "ShoreWidth",
+    "m_DefaultReferenceName": "_ShoreWidth",
+    "m_OverrideReferenceName": "",
+    "m_GeneratePropertyBlock": true,
+    "m_UseCustomSlotLabel": false,
+    "m_CustomSlotLabel": "",
+    "m_DismissedVersion": 0,
+    "m_Precision": 0,
+    "overrideHLSLDeclaration": false,
+    "hlslDeclarationOverride": 0,
+    "hideConnector": false,
+    "m_Hidden": false,
+    "m_PerRendererData": false,
+    "m_customAttributes": [],
+    "m_Value": 10.0,
+    "m_FloatType": 1,
+    "m_LiteralFloatMode": false,
+    "m_RangeValues": {
+        "x": 0.5,
+        "y": 40.0
+    },
+    "m_SliderType": 0,
+    "m_SliderPower": 3.0,
+    "m_EnumType": 0,
+    "m_CSharpEnumString": "",
+    "m_EnumNames": [
+        "Default"
+    ],
+    "m_EnumValues": [
+        0
+    ]
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "3b993aec9089420a867be2c0556fa98f",
+    "m_Id": 5,
+    "m_DisplayName": "Out",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_HideConnector": false,
+    "m_ShaderOutputName": "Out",
+    "m_StageCapability": 3,
+    "m_CustomBinding": "",
+    "m_Value": 0.0,
+    "m_DefaultValue": 0.0,
+    "m_Labels": [],
+    "m_LiteralMode": false
 }
 
 {
@@ -2778,6 +2915,42 @@
     "m_DefaultValue": 0.0,
     "m_Labels": [],
     "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
+    "m_ObjectId": "3f4bafecfbff4116b434e456c9858f32",
+    "m_Group": {
+        "m_Id": ""
+    },
+    "m_Name": "Property",
+    "m_DrawState": {
+        "m_Expanded": true,
+        "m_Position": {
+            "serializedVersion": "2",
+            "x": 120.0,
+            "y": 390.0,
+            "width": 138.0000457763672,
+            "height": 34.0
+        }
+    },
+    "m_Slots": [
+        {
+            "m_Id": "d359afd4c158415c9a5dbf3ec8ec797b"
+        }
+    ],
+    "synonyms": [],
+    "m_Precision": 0,
+    "m_PreviewExpanded": true,
+    "m_DismissedVersion": 0,
+    "m_PreviewMode": 0,
+    "m_CustomColors": {
+        "m_SerializableColors": []
+    },
+    "m_Property": {
+        "m_Id": "ac2438b1c6d64a2e9fed74fac8c84ad2"
+    }
 }
 
 {
@@ -3114,6 +3287,24 @@
     "m_Property": {
         "m_Id": "3cb76dcade114165824830e133b4b9f7"
     }
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "531ab3ae1b99432fae32fd091af81020",
+    "m_Id": 4,
+    "m_DisplayName": "FoamDistance",
+    "m_SlotType": 0,
+    "m_Hidden": false,
+    "m_HideConnector": false,
+    "m_ShaderOutputName": "FoamDistance",
+    "m_StageCapability": 3,
+    "m_CustomBinding": "",
+    "m_Value": 0.0,
+    "m_DefaultValue": 0.0,
+    "m_Labels": [],
+    "m_LiteralMode": false
 }
 
 {
@@ -3669,6 +3860,42 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
+    "m_ObjectId": "6b8d33d6fdfa4461b6f62765974f7ee0",
+    "m_Group": {
+        "m_Id": ""
+    },
+    "m_Name": "Property",
+    "m_DrawState": {
+        "m_Expanded": true,
+        "m_Position": {
+            "serializedVersion": "2",
+            "x": 120.0,
+            "y": 330.0,
+            "width": 138.0000457763672,
+            "height": 34.0
+        }
+    },
+    "m_Slots": [
+        {
+            "m_Id": "0f5a12fbd8984841a77726c8d17d1130"
+        }
+    ],
+    "synonyms": [],
+    "m_Precision": 0,
+    "m_PreviewExpanded": true,
+    "m_DismissedVersion": 0,
+    "m_PreviewMode": 0,
+    "m_CustomColors": {
+        "m_SerializableColors": []
+    },
+    "m_Property": {
+        "m_Id": "3b4fff7a4d6c4b4d8b78fc6f0c252cda"
+    }
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
     "m_ObjectId": "6c0569e09e5a458cb4ed4ebf177fc4eb",
     "m_Id": 7,
@@ -3677,6 +3904,24 @@
     "m_Hidden": false,
     "m_HideConnector": false,
     "m_ShaderOutputName": "FoamScale",
+    "m_StageCapability": 3,
+    "m_CustomBinding": "",
+    "m_Value": 0.0,
+    "m_DefaultValue": 0.0,
+    "m_Labels": [],
+    "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "6c224ceb0efe4f5c971a83024d858a68",
+    "m_Id": 13,
+    "m_DisplayName": "FoamShore",
+    "m_SlotType": 0,
+    "m_Hidden": false,
+    "m_HideConnector": false,
+    "m_ShaderOutputName": "FoamShore",
     "m_StageCapability": 3,
     "m_CustomBinding": "",
     "m_Value": 0.0,
@@ -3866,24 +4111,6 @@
     "m_CustomColors": {
         "m_SerializableColors": []
     }
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
-    "m_ObjectId": "72a1c853b0594756ac0ebbcc81312086",
-    "m_Id": 0,
-    "m_DisplayName": "In",
-    "m_SlotType": 0,
-    "m_Hidden": false,
-    "m_HideConnector": false,
-    "m_ShaderOutputName": "In",
-    "m_StageCapability": 3,
-    "m_CustomBinding": "",
-    "m_Value": 0.0,
-    "m_DefaultValue": 0.0,
-    "m_Labels": [],
-    "m_LiteralMode": false
 }
 
 {
@@ -4336,6 +4563,9 @@
         },
         {
             "m_Id": "804176d1292f44a89e701ff55c53c2c1"
+        },
+        {
+            "m_Id": "6c224ceb0efe4f5c971a83024d858a68"
         }
     ],
     "synonyms": [
@@ -4353,7 +4583,7 @@
     "m_FunctionName": "WaterSurface",
     "m_FunctionSource": "",
     "m_FunctionSourceUsePragmas": true,
-    "m_FunctionBody": "// Flat (per-triangle) normal from screen-space derivatives of the displaced surface -> low poly facets\nfloat3 dx = ddx(WorldPos);\nfloat3 dy = ddy(WorldPos);\nfloat3 n = cross(dx, dy);\nn = dot(n, n) > 1e-30 ? normalize(n) : float3(0.0, 1.0, 0.0);\nn = n.y < 0.0 ? -n : n;\n\n#ifdef SHADERGRAPH_PREVIEW\nfloat3 L = normalize(float3(0.4, 0.8, 0.3));\nfloat3 V = float3(0.0, 1.0, 0.0);\n#else\nfloat3 L = normalize(_MainLightPosition.xyz);\nfloat3 V = normalize(_WorldSpaceCameraPos - WorldPos);\n#endif\n\n// Exaggerate the tilt of every facet so the small waves read as faceted shading\nfloat3 nf = normalize(float3(n.x * FacetStrength, n.y, n.z * FacetStrength));\nfloat shade = clamp(1.0 + 1.2 * (saturate(dot(nf, L)) - saturate(L.y)), 0.55, 1.45);\nfloat glint = pow(saturate(dot(nf, normalize(L + V))), 150.0) * saturate(FacetStrength);\nfloat fres = pow(1.0 - saturate(dot(n, V)), 4.0);\n\nfloat3 col = Color * shade;\ncol = lerp(col, float3(0.75, 0.9, 1.0), fres * 0.35);\n\n// Foam: animated voronoi cells that fill up as the water gets closer to whatever it intersects\nfloat edge = saturate(1.0 - DepthDiff / max(FoamDistance, 0.0001));\nfloat ft = Time * FoamSpeed;\nfloat2 uv = WorldPos.xz * FoamScale;\nuv += float2(sin(ft * 0.7 + WorldPos.z * 0.8), cos(ft * 0.6 + WorldPos.x * 0.8)) * 0.2;\nfloat2 cellId = floor(uv);\nfloat2 cellUv = frac(uv);\nfloat minD = 8.0;\n[unroll] for (int j = -1; j <= 1; j++)\n{\n    [unroll] for (int k = -1; k <= 1; k++)\n    {\n        float2 o = float2(k, j);\n        float2 c = cellId + o;\n        float2 r = frac(sin(float2(dot(c, float2(127.1, 311.7)), dot(c, float2(269.5, 183.3)))) * 43758.5453);\n        r = 0.5 + 0.5 * sin(ft + 6.2831 * r);\n        minD = min(minD, length(o + r - cellUv));\n    }\n}\nfloat cell = 1.0 - saturate(minD);\nfloat thr = 1.0 - edge;\nfloat foam = smoothstep(thr - 0.04, thr + 0.04, cell);\nfoam = max(foam, step(0.85, edge));\nfoam *= step(0.001, edge);\nfloat foamA = foam * FoamColor.a;\n\ncol = lerp(col, FoamColor.rgb * lerp(1.0, shade, 0.5), foamA);\nOutColor = col + glint * 0.6;\nOutAlpha = saturate(max(lerp(ShallowOpacity, 1.0, Depth01), foamA));"
+    "m_FunctionBody": "// Flat (per-triangle) normal from screen-space derivatives of the displaced surface -> low poly facets\nfloat3 dx = ddx(WorldPos);\nfloat3 dy = ddy(WorldPos);\nfloat3 n = cross(dx, dy);\nn = dot(n, n) > 1e-30 ? normalize(n) : float3(0.0, 1.0, 0.0);\nn = n.y < 0.0 ? -n : n;\n\n#ifdef SHADERGRAPH_PREVIEW\nfloat3 L = normalize(float3(0.4, 0.8, 0.3));\nfloat3 V = float3(0.0, 1.0, 0.0);\n#else\nfloat3 L = normalize(_MainLightPosition.xyz);\nfloat3 V = normalize(_WorldSpaceCameraPos - WorldPos);\n#endif\n\n// Exaggerate the tilt of every facet so the small waves read as faceted shading\nfloat3 nf = normalize(float3(n.x * FacetStrength, n.y, n.z * FacetStrength));\nfloat shade = clamp(1.0 + 1.2 * (saturate(dot(nf, L)) - saturate(L.y)), 0.55, 1.45);\nfloat glint = pow(saturate(dot(nf, normalize(L + V))), 150.0) * saturate(FacetStrength);\nfloat fres = pow(1.0 - saturate(dot(n, V)), 4.0);\n\nfloat3 col = Color * shade;\ncol = lerp(col, float3(0.75, 0.9, 1.0), fres * 0.35);\n\n// Foam: animated voronoi cells that fill up as the water gets closer to whatever it intersects\nfloat edge = saturate(1.0 - DepthDiff / max(FoamDistance, 0.0001));\nedge = max(edge, FoamShore);\nfloat ft = Time * FoamSpeed;\nfloat2 uv = WorldPos.xz * FoamScale;\nuv += float2(sin(ft * 0.7 + WorldPos.z * 0.8), cos(ft * 0.6 + WorldPos.x * 0.8)) * 0.2;\nfloat2 cellId = floor(uv);\nfloat2 cellUv = frac(uv);\nfloat minD = 8.0;\n[unroll] for (int j = -1; j <= 1; j++)\n{\n    [unroll] for (int k = -1; k <= 1; k++)\n    {\n        float2 o = float2(k, j);\n        float2 c = cellId + o;\n        float2 r = frac(sin(float2(dot(c, float2(127.1, 311.7)), dot(c, float2(269.5, 183.3)))) * 43758.5453);\n        r = 0.5 + 0.5 * sin(ft + 6.2831 * r);\n        minD = min(minD, length(o + r - cellUv));\n    }\n}\nfloat cell = 1.0 - saturate(minD);\nfloat thr = 1.0 - edge;\nfloat foam = smoothstep(thr - 0.04, thr + 0.04, cell);\nfoam = max(foam, step(0.85, edge));\nfoam *= step(0.001, edge);\nfloat foamA = foam * FoamColor.a;\n\ncol = lerp(col, FoamColor.rgb * lerp(1.0, shade, 0.5), foamA);\nOutColor = col + glint * 0.6;\nOutAlpha = saturate(max(lerp(ShallowOpacity, 1.0, Depth01), foamA));"
 }
 
 {
@@ -5146,6 +5376,68 @@
 }
 
 {
+    "m_SGVersion": 1,
+    "m_Type": "UnityEditor.ShaderGraph.CustomFunctionNode",
+    "m_ObjectId": "a8e8f0abd8354955b6e51b60b6178e69",
+    "m_Group": {
+        "m_Id": ""
+    },
+    "m_Name": "WaterDepthCurve (Custom Function)",
+    "m_DrawState": {
+        "m_Expanded": true,
+        "m_Position": {
+            "serializedVersion": "2",
+            "x": 430.0,
+            "y": 300.0,
+            "width": 300.0,
+            "height": 200.0
+        }
+    },
+    "m_Slots": [
+        {
+            "m_Id": "29ce2eaab08c4c548cd335283e115bd4"
+        },
+        {
+            "m_Id": "b4e4787d42ed4262b5f1635203661125"
+        },
+        {
+            "m_Id": "d50c6e3eb3c6460ab7d2ce03e8b8b8c7"
+        },
+        {
+            "m_Id": "fae00200fe8843ddb766c532a337769e"
+        },
+        {
+            "m_Id": "531ab3ae1b99432fae32fd091af81020"
+        },
+        {
+            "m_Id": "3b993aec9089420a867be2c0556fa98f"
+        },
+        {
+            "m_Id": "dc4155bd05af4ffaa7048af16abfa16f"
+        },
+        {
+            "m_Id": "0c142ee5108c4799a2d66e1fb2cf0606"
+        }
+    ],
+    "synonyms": [
+        "code",
+        "HLSL"
+    ],
+    "m_Precision": 0,
+    "m_PreviewExpanded": false,
+    "m_DismissedVersion": 0,
+    "m_PreviewMode": 0,
+    "m_CustomColors": {
+        "m_SerializableColors": []
+    },
+    "m_SourceType": 1,
+    "m_FunctionName": "WaterDepthCurve",
+    "m_FunctionSource": "",
+    "m_FunctionSourceUsePragmas": true,
+    "m_FunctionBody": "Out = 1.0 - exp(-3.0 * max(In, 0.0));\nShore = 0.0;\nFoamShore = 0.0;\n#ifndef SHADERGRAPH_PREVIEW\n// Screen-space shoreline search: probe rings of points around this water pixel (on the water plane)\n// and check whether the scene under them is at / above the water level. This makes the shore\n// gradient and foam independent of how steep the island slopes are.\n[unroll] for (int ring = 1; ring <= 5; ring++)\n{\n    float rr = ring / 5.0;\n    float radius = ShoreWidth * rr * rr;\n    [unroll] for (int a = 0; a < 8; a++)\n    {\n        float ang = a * 0.785398 + ring * 0.5;\n        float3 tapWS = WorldPos + float3(cos(ang), 0.0, sin(ang)) * radius;\n        float4 clip = mul(UNITY_MATRIX_VP, float4(tapWS, 1.0));\n        float2 ndc = clip.xy / clip.w;\n        float2 uv = ndc * float2(1.0, _ProjectionParams.x) * 0.5 + 0.5;\n        bool valid = clip.w > 0.0 && all(abs(ndc) < 0.999);\n        uv = clamp(uv, 0.001, 0.999);\n        float raw = SHADERGRAPH_SAMPLE_SCENE_DEPTH(uv);\n        float3 sceneWS = ComputeWorldSpacePosition(uv, raw, UNITY_MATRIX_I_VP);\n        float sceneEye = LinearEyeDepth(raw, _ZBufferParams);\n        bool hit = valid && sceneWS.y > WorldPos.y - ShoreDepth\n                   && sceneEye < _ProjectionParams.z * 0.98\n                   && sceneEye > clip.w - ShoreWidth * 1.5;\n        Shore = hit ? max(Shore, 1.0 - radius / max(ShoreWidth, 0.0001)) : Shore;\n        FoamShore = hit ? max(FoamShore, 1.0 - radius / max(FoamDistance, 0.0001)) : FoamShore;\n    }\n}\n#endif\nShore = saturate(Shore);\nFoamShore = saturate(FoamShore);\nOut = min(Out, 1.0 - Shore);"
+}
+
+{
     "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.BlockNode",
     "m_ObjectId": "a9190f0aabf14d928a95cc64631ecc29",
@@ -5220,6 +5512,51 @@
     "m_CustomColors": {
         "m_SerializableColors": []
     }
+}
+
+{
+    "m_SGVersion": 1,
+    "m_Type": "UnityEditor.ShaderGraph.Internal.Vector1ShaderProperty",
+    "m_ObjectId": "ac2438b1c6d64a2e9fed74fac8c84ad2",
+    "m_Guid": {
+        "m_GuidSerialized": "75ce6cb3-f947-417a-8c26-bb854c246aaf"
+    },
+    "promotedFromAssetID": "",
+    "promotedFromCategoryName": "",
+    "promotedOrdering": -1,
+    "m_Name": "ShoreDepth",
+    "m_DefaultRefNameVersion": 1,
+    "m_RefNameGeneratedByDisplayName": "ShoreDepth",
+    "m_DefaultReferenceName": "_ShoreDepth",
+    "m_OverrideReferenceName": "",
+    "m_GeneratePropertyBlock": true,
+    "m_UseCustomSlotLabel": false,
+    "m_CustomSlotLabel": "",
+    "m_DismissedVersion": 0,
+    "m_Precision": 0,
+    "overrideHLSLDeclaration": false,
+    "hlslDeclarationOverride": 0,
+    "hideConnector": false,
+    "m_Hidden": false,
+    "m_PerRendererData": false,
+    "m_customAttributes": [],
+    "m_Value": 0.3,
+    "m_FloatType": 1,
+    "m_LiteralFloatMode": false,
+    "m_RangeValues": {
+        "x": 0.0,
+        "y": 2.0
+    },
+    "m_SliderType": 0,
+    "m_SliderPower": 3.0,
+    "m_EnumType": 0,
+    "m_CSharpEnumString": "",
+    "m_EnumNames": [
+        "Default"
+    ],
+    "m_EnumValues": [
+        0
+    ]
 }
 
 {
@@ -5400,6 +5737,31 @@
     "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Vector3MaterialSlot",
     "m_ObjectId": "b28ac0eeb07a47baae02ed89a980ed95",
+    "m_Id": 1,
+    "m_DisplayName": "WorldPos",
+    "m_SlotType": 0,
+    "m_Hidden": false,
+    "m_HideConnector": false,
+    "m_ShaderOutputName": "WorldPos",
+    "m_StageCapability": 3,
+    "m_CustomBinding": "",
+    "m_Value": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "m_DefaultValue": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "m_Labels": []
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector3MaterialSlot",
+    "m_ObjectId": "b4e4787d42ed4262b5f1635203661125",
     "m_Id": 1,
     "m_DisplayName": "WorldPos",
     "m_SlotType": 0,
@@ -5770,6 +6132,24 @@
 {
     "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "d359afd4c158415c9a5dbf3ec8ec797b",
+    "m_Id": 0,
+    "m_DisplayName": "ShoreDepth",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_HideConnector": false,
+    "m_ShaderOutputName": "ShoreDepth",
+    "m_StageCapability": 3,
+    "m_CustomBinding": "",
+    "m_Value": 0.0,
+    "m_DefaultValue": 0.0,
+    "m_Labels": [],
+    "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
     "m_ObjectId": "d45167852c0e4548b23b484276321071",
     "m_Id": 10,
     "m_DisplayName": "ShallowOpacity",
@@ -5777,6 +6157,24 @@
     "m_Hidden": false,
     "m_HideConnector": false,
     "m_ShaderOutputName": "ShallowOpacity",
+    "m_StageCapability": 3,
+    "m_CustomBinding": "",
+    "m_Value": 0.0,
+    "m_DefaultValue": 0.0,
+    "m_Labels": [],
+    "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "d50c6e3eb3c6460ab7d2ce03e8b8b8c7",
+    "m_Id": 2,
+    "m_DisplayName": "ShoreWidth",
+    "m_SlotType": 0,
+    "m_Hidden": false,
+    "m_HideConnector": false,
+    "m_ShaderOutputName": "ShoreWidth",
     "m_StageCapability": 3,
     "m_CustomBinding": "",
     "m_Value": 0.0,
@@ -5971,6 +6369,24 @@
     "m_Hidden": false,
     "m_HideConnector": false,
     "m_ShaderOutputName": "Time",
+    "m_StageCapability": 3,
+    "m_CustomBinding": "",
+    "m_Value": 0.0,
+    "m_DefaultValue": 0.0,
+    "m_Labels": [],
+    "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "dc4155bd05af4ffaa7048af16abfa16f",
+    "m_Id": 6,
+    "m_DisplayName": "Shore",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_HideConnector": false,
+    "m_ShaderOutputName": "Shore",
     "m_StageCapability": 3,
     "m_CustomBinding": "",
     "m_Value": 0.0,
@@ -6507,6 +6923,12 @@
         },
         {
             "m_Id": "b209ec71c208427096eac6871238b71b"
+        },
+        {
+            "m_Id": "3b4fff7a4d6c4b4d8b78fc6f0c252cda"
+        },
+        {
+            "m_Id": "ac2438b1c6d64a2e9fed74fac8c84ad2"
         }
     ]
 }
@@ -6978,6 +7400,24 @@
     "m_Property": {
         "m_Id": "4d49fbd44c7540f4a5d1191128854a5b"
     }
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "fae00200fe8843ddb766c532a337769e",
+    "m_Id": 3,
+    "m_DisplayName": "ShoreDepth",
+    "m_SlotType": 0,
+    "m_Hidden": false,
+    "m_HideConnector": false,
+    "m_ShaderOutputName": "ShoreDepth",
+    "m_StageCapability": 3,
+    "m_CustomBinding": "",
+    "m_Value": 0.0,
+    "m_DefaultValue": 0.0,
+    "m_Labels": [],
+    "m_LiteralMode": false
 }
 
 {
