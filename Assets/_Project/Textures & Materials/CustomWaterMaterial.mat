@@ -52,7 +52,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _FacetStrength: 5
-    - _FoamDistance: 2
+    - _FoamDistance: 8
     - _FoamScale: 4
     - _FoamSpeed: 0.6
     - _QueueControl: 0
