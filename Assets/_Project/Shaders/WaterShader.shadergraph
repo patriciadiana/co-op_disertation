@@ -2713,12 +2713,12 @@
     "m_Hidden": false,
     "m_PerRendererData": false,
     "m_customAttributes": [],
-    "m_Value": 30.0,
+    "m_Value": 40.0,
     "m_FloatType": 1,
     "m_LiteralFloatMode": false,
     "m_RangeValues": {
-        "x": 0.5,
-        "y": 200.0
+        "x": 1.0,
+        "y": 500.0
     },
     "m_SliderType": 0,
     "m_SliderPower": 3.0,
@@ -5295,7 +5295,7 @@
     "m_FunctionName": "WaterDepthCurve",
     "m_FunctionSource": "",
     "m_FunctionSourceUsePragmas": true,
-    "m_FunctionBody": "// WaterDepth = depth (in world units) at which the water reaches DeepColor\nOut = 1.0 - exp(-3.0 * max(In, 0.0) / max(WaterDepth, 0.01));\nShore = 0.0;\nFoamShore = 0.0;\n#ifndef SHADERGRAPH_PREVIEW\n// Screen-space shoreline search: probe rings of points around this water pixel (on the water plane)\n// and check whether the scene under them is shallow / above the water. The shore gradient and foam\n// therefore grow outwards by world distance, independent of how steep the island slopes are.\n[unroll] for (int ring = 1; ring <= 6; ring++)\n{\n    float rr = ring / 6.0;\n    float radius = ShoreWidth * rr * rr;\n    float hits = 0.0;\n    [unroll] for (int a = 0; a < 10; a++)\n    {\n        float ang = a * 0.628319 + ring * 0.7;\n        float3 tapWS = WorldPos + float3(cos(ang), 0.0, sin(ang)) * radius;\n        float4 clip = mul(UNITY_MATRIX_VP, float4(tapWS, 1.0));\n        float2 ndc = clip.xy / clip.w;\n        float2 uv = ndc * float2(1.0, _ProjectionParams.x) * 0.5 + 0.5;\n        bool valid = clip.w > 0.0 && all(abs(ndc) < 0.999);\n        uv = clamp(uv, 0.001, 0.999);\n        float sceneEye = LinearEyeDepth(SHADERGRAPH_SAMPLE_SCENE_DEPTH(uv), _ZBufferParams);\n        bool hit = valid && sceneEye < _ProjectionParams.z * 0.98\n                   && sceneEye - clip.w < ShoreDepth\n                   && sceneEye > clip.w - ShoreWidth * 1.5;\n        hits += hit ? 0.1 : 0.0;\n    }\n    // a straight shoreline covers about half of a ring, so double the coverage\n    float cover = saturate(hits * 2.0);\n    Shore = max(Shore, cover * saturate(1.0 - radius / max(ShoreWidth, 0.0001)));\n    FoamShore = max(FoamShore, cover * saturate(1.0 - radius / max(FoamDistance, 0.0001)));\n}\n#endif\nShore = saturate(Shore);\nFoamShore = saturate(FoamShore);\nOut = min(Out, 1.0 - Shore);"
+    "m_FunctionBody": "// WaterDepth scales how far the shallow gradient spreads from the shore: extent = ShoreWidth * WaterDepth (world units)\nfloat extent = max(ShoreWidth * max(WaterDepth, 0.01), 0.01);\nOut = 1.0;\nShore = 0.0;\nFoamShore = 0.0;\n#ifndef SHADERGRAPH_PREVIEW\n// Screen-space shoreline search: probe rings of points around this water pixel (on the water plane)\n// and check whether the scene under them is shallow / above the water.\nfloat searchR = max(extent, FoamDistance);\n[unroll] for (int ring = 1; ring <= 8; ring++)\n{\n    float rr = ring / 8.0;\n    float radius = searchR * rr * sqrt(rr);\n    float hits = 0.0;\n    [unroll] for (int a = 0; a < 12; a++)\n    {\n        float ang = a * 0.523599 + ring * 0.7;\n        float3 tapWS = WorldPos + float3(cos(ang), 0.0, sin(ang)) * radius;\n        float4 clip = mul(UNITY_MATRIX_VP, float4(tapWS, 1.0));\n        float2 ndc = clip.xy / clip.w;\n        float2 uv = ndc * float2(1.0, _ProjectionParams.x) * 0.5 + 0.5;\n        bool valid = clip.w > 0.0 && all(abs(ndc) < 0.999);\n        uv = clamp(uv, 0.001, 0.999);\n        float sceneEye = LinearEyeDepth(SHADERGRAPH_SAMPLE_SCENE_DEPTH(uv), _ZBufferParams);\n        bool hit = valid && sceneEye < _ProjectionParams.z * 0.98\n                   && sceneEye - clip.w < ShoreDepth\n                   && sceneEye > clip.w - searchR * 1.5;\n        hits += hit ? (1.0 / 12.0) : 0.0;\n    }\n    // a straight shoreline covers about half of a ring, so double the coverage\n    float cover = saturate(hits * 2.0);\n    Shore = max(Shore, cover * saturate(1.0 - radius / extent));\n    FoamShore = max(FoamShore, cover * saturate(1.0 - radius / max(FoamDistance, 0.0001)));\n}\n#endif\nShore = saturate(Shore);\nFoamShore = saturate(FoamShore);\nOut = 1.0 - Shore;\n"
 }
 
 {
