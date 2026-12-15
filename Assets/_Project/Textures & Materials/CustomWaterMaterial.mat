@@ -51,26 +51,26 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _FacetStrength: 5
-    - _FoamDistance: 8
-    - _FoamScale: 4
+    - _FacetStrength: 12.11
+    - _FoamDistance: 69.5
+    - _FoamScale: 0.8
     - _FoamSpeed: 0.6
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _ShallowOpacity: 0.65
+    - _ShallowOpacity: 0.908
     - _ShoreDepth: 0.6
     - _ShoreWidth: 40
-    - _SpecularSize: 180
+    - _SpecularSize: 129.8
     - _SpecularSpeed: 1
-    - _SpecularThickness: 5
-    - _WaterDepth: 1
-    - _Wave_Amplitude: 0.04
-    - _Wave_Frequency: 1.4
-    - _Wave_Speed: 1
+    - _SpecularThickness: 5.56
+    - _WaterDepth: 5
+    - _Wave_Amplitude: 0.4
+    - _Wave_Frequency: 5
+    - _Wave_Speed: 2
     m_Colors:
     - _DeepColor: {r: 0.05490196, g: 0.2509804, b: 0.47843137, a: 1}
     - _FoamColor: {r: 1, g: 1, b: 1, a: 1}
     - _ShallowColor: {r: 0.31764707, g: 0.76862746, b: 0.8392157, a: 1}
-    - _SpecularColor: {r: 1, g: 1, b: 1, a: 0.34117648}
+    - _SpecularColor: {r: 1, g: 1, b: 1, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
