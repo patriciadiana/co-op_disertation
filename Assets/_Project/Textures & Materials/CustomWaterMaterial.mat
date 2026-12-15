@@ -52,14 +52,14 @@ Material:
     m_Ints: []
     m_Floats:
     - _FacetStrength: 5
-    - _FoamDistance: 1.5
+    - _FoamDistance: 2
     - _FoamScale: 4
     - _FoamSpeed: 0.6
     - _QueueControl: 0
     - _QueueOffset: 0
     - _ShallowOpacity: 0.65
-    - _ShoreDepth: 0.3
-    - _ShoreWidth: 10
+    - _ShoreDepth: 0.6
+    - _ShoreWidth: 30
     - _SpecularSize: 180
     - _SpecularSpeed: 1
     - _SpecularThickness: 5
