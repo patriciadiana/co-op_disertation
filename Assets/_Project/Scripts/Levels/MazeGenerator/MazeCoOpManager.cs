@@ -59,13 +59,13 @@ public class MazeCoOpManager : MonoBehaviour
             }
         }
 
-        Vector3 keyOffset = new Vector3(0, 0f, 0);
+        Vector3 keyOffset = new Vector3(0, -1f, 0);
         SpawnNetworkObject(_key1Prefab, key1Cell.transform.position + keyOffset, Quaternion.identity, runner);
         SpawnNetworkObject(_key2Prefab, key2Cell.transform.position + keyOffset, Quaternion.identity, runner);
 
         MazeCell exitCell = _mazeGen.ExitCell;
 
-        Vector3 doorOffset = new Vector3(0, 0f, 0.9f);
+        Vector3 doorOffset = new Vector3(0, 0.5f, 0.9f);
         Quaternion doorRotation = Quaternion.Euler(0f, 0f, 0f);
 
         SpawnNetworkObject(_exitDoorPrefab, exitCell.transform.position + doorOffset, doorRotation, runner);

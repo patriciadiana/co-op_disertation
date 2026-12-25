@@ -2,50 +2,55 @@ using Fusion;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Linq;
+using System.Threading.Tasks;
 
-public class PersistentBootstrap : MonoBehaviour
+public class PersistentBootstrap : Singleton<PersistentBootstrap>
 {
     [SerializeField] private NetworkRunner runnerPrefab;
-    [SerializeField] private GameMode gameMode = GameMode.Shared;
-    [SerializeField] private string sessionName = "PrototypeRoom";
-    [SerializeField] private string mainSceneName = "MainScene";
+    [SerializeField] private string mainMenuScene = "MainMenu";
+    [SerializeField] private string gameplayScene = "MainScene";
 
-    public static NetworkRunner ActiveRunner { get; private set; }
+    public NetworkRunner Runner { get; private set; }
+    public static NetworkRunner ActiveRunner => Instance != null ? Instance.Runner : null;
 
-    private async void Awake()
+    private INetworkSceneManager _sceneManager;
+
+    protected override async void Awake()
     {
-        if (ActiveRunner != null)
-        {
-            Destroy(gameObject);
-            return;
-        }
+        base.Awake();
 
-        var runner = Instantiate(runnerPrefab);
-        DontDestroyOnLoad(runner.gameObject);
-        ActiveRunner = runner;
+        if (Instance != this) return;
 
-        var sceneManager = runner.GetComponents(typeof(MonoBehaviour))
+        Runner = Instantiate(runnerPrefab);
+        DontDestroyOnLoad(Runner.gameObject);
+
+        _sceneManager = Runner.GetComponents(typeof(MonoBehaviour))
             .OfType<INetworkSceneManager>()
             .FirstOrDefault();
-        if (sceneManager == null)
+
+        if (_sceneManager == null)
         {
-            sceneManager = runner.gameObject.AddComponent<NetworkSceneManagerDefault>();
+            _sceneManager = Runner.gameObject.AddComponent<NetworkSceneManagerDefault>();
         }
 
+        await SceneManager.LoadSceneAsync(mainMenuScene);
+    }
+
+    public async Task<StartGameResult> StartSession(string sessionName, GameMode mode)
+    {
         var args = new StartGameArgs
         {
-            GameMode = gameMode,
+            GameMode = mode,
             SessionName = sessionName,
-            SceneManager = sceneManager,
-            Scene = SceneRef.FromIndex(SceneUtility.GetBuildIndexByScenePath(mainSceneName))
+            SceneManager = _sceneManager,
+            Scene = SceneRef.FromIndex(
+                SceneUtility.GetBuildIndexByScenePath(gameplayScene))
         };
 
-        var result = await runner.StartGame(args);
+        var result = await Runner.StartGame(args);
         if (!result.Ok)
-        {
             Debug.LogError($"[Bootstrap] StartGame failed: {result.ShutdownReason}");
-            return;
-        }
-        Debug.Log("[Bootstrap] Runner started in MainScene.");
+
+        return result;
     }
 }

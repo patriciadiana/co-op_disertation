@@ -1,10 +1,6 @@
 using Fusion;
 using UnityEngine;
 
-/// <summary>
-/// Base for objects spawned at a runtime position (keys, door). Fusion does not replicate the position given to
-/// Spawn, so it is stored in networked state and applied on every peer when the object appears.
-/// </summary>
 public abstract class PlacedNetworkBehaviour : NetworkBehaviour
 {
     [Networked] private Vector3 SpawnPosition { get; set; }

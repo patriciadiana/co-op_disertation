@@ -5,6 +5,8 @@ public class PlayerSpawner : MonoBehaviour
 {
     [SerializeField] private NetworkPrefabRef PlayerPrefab;
     [SerializeField] private Transform spawnPosition;
+    [SerializeField] private Transform returnFromBoatPosition;
+    [SerializeField] private Transform returnFromMazePosition;
 
     private void Update()
     {
@@ -14,18 +16,33 @@ public class PlayerSpawner : MonoBehaviour
 
         enabled = false;
 
-        // Players persist across some scene loads (e.g. maze -> main), so reuse the existing one.
+        Transform target = spawnPosition;
+        switch (SceneTransitions.SpawnPointId)
+        {
+            case "ReturnFromBoat":
+                if (returnFromBoatPosition != null) target = returnFromBoatPosition;
+                break;
+            case "ReturnFromMaze":
+                if (returnFromMazePosition != null) target = returnFromMazePosition;
+                break;
+        }
+
+        Vector3 pos = target.position;
+        Quaternion rot = target.rotation;
+
+        SceneTransitions.ClearSpawnPoint();
+
         var existing = LocalPlayer.Find();
         if (existing != null)
         {
-            LocalPlayer.Teleport(existing, spawnPosition.position, Quaternion.identity);
+            LocalPlayer.Teleport(existing, pos, rot);
             return;
         }
 
         var local = runner.LocalPlayer;
         Debug.Log($"<color=cyan>[Spawner]</color> Spawning player {local}");
 
-        var obj = runner.Spawn(PlayerPrefab, spawnPosition.position, Quaternion.identity, local);
+        var obj = runner.Spawn(PlayerPrefab, pos, rot, local);
         runner.SetPlayerObject(local, obj);
     }
 }

@@ -1,10 +1,5 @@
 using Fusion;
 using UnityEngine;
-
-/// <summary>
-/// Finds and moves the local player. Players persist across scene loads, so they are located by
-/// their authority in the scene rather than through the runner's player table.
-/// </summary>
 public static class LocalPlayer
 {
     public static NetworkObject Find()
