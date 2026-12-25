@@ -68,6 +68,7 @@ public class ExitDoor : PlacedNetworkBehaviour, IInteractable
     private void RPC_DoorUnlocked()
     {
         GameHud.Toast("The door is unlocked! Returning to the main area...", returnToMainDelay);
+        SceneTransitions.SetSpawnPoint("ReturnFromMaze");
         StartCoroutine(ReturnToMainScene());
     }
 

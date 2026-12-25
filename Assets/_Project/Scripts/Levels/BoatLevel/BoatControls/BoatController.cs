@@ -179,7 +179,6 @@ public class BoatController : NetworkBehaviour
         }
     }
 
-    // Only the state authority moves the boat; NetworkTransform replicates the result.
     private void ResetPuzzle()
     {
         if (_body == null) return;
@@ -196,12 +195,20 @@ public class BoatController : NetworkBehaviour
         Debug.Log("Boat Hit Obstacle! Resetting...");
     }
 
-    // The trigger fires on every peer's copy of the boat, but only the scene authority loads the scene.
     public void CompletePuzzle()
     {
         if (_exiting || !Runner.IsSceneAuthority) return;
 
         _exiting = true;
-        Runner.LoadScene(SceneNames.Main, LoadSceneMode.Single);
+        RPC_ReturnToMain("ReturnFromBoat");
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void RPC_ReturnToMain(string spawnPointId)
+    {
+        SceneTransitions.SetSpawnPoint(spawnPointId);
+
+        if (Runner.IsSceneAuthority && !Runner.SceneManager.IsBusy)
+            Runner.LoadScene(SceneNames.Main, LoadSceneMode.Single);
     }
 }

@@ -52,7 +52,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _FacetStrength: 12.11
-    - _FoamDistance: 69.5
+    - _FoamDistance: 12.9
     - _FoamScale: 0.8
     - _FoamSpeed: 0.6
     - _QueueControl: 0
@@ -60,10 +60,10 @@ Material:
     - _ShallowOpacity: 0.908
     - _ShoreDepth: 0.6
     - _ShoreWidth: 40
-    - _SpecularSize: 129.8
+    - _SpecularSize: 141.3
     - _SpecularSpeed: 1
     - _SpecularThickness: 5.56
-    - _WaterDepth: 5
+    - _WaterDepth: 0.52
     - _Wave_Amplitude: 0.4
     - _Wave_Frequency: 5
     - _Wave_Speed: 2
